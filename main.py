@@ -82,7 +82,7 @@ class AttendanceUpdate(BaseModel):
     entry_time: str | None = None
     exit_time: str | None = None
     shift: str | None = None
-    signature_present: bool | None = None
+    signature_present: str | None = None
     is_free_day: bool | None = None
     free_day_note: str | None = None
 
@@ -199,6 +199,5 @@ async def upload_file(file: UploadFile = File(...)):
 import uvicorn
 
 import utils.transport
-import utils.session
 if __name__ == "__main__":
     uvicorn.run("main:app", reload=True)
